@@ -3,7 +3,7 @@ title: "BTS: U.S. Transportation"
 description: >
   Airports, bridges, tunnels, rail lines, grade crossings, stations, transit stops, truck parking and fatal crashes in
   the United States, from the National Transportation Atlas Database of the Bureau of Transportation Statistics.
-version: 0.0.1
+version: 0.0.2
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
