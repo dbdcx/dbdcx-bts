@@ -1,0 +1,253 @@
+name: bts
+title: "BTS: U.S. Transportation"
+description: >
+  Airports, bridges, tunnels, rail lines, grade crossings, stations, transit stops, truck parking and fatal crashes in
+  the United States, from the National Transportation Atlas Database of the Bureau of Transportation Statistics.
+version: 0.0.1
+logo:
+  light_theme: logo/light.svg
+  dark_theme: logo/dark.svg
+  monochrome: logo/monochrome.svg
+
+functions:
+  - name: bts_airports
+    kind: table
+    description: "Aviation Facilities."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_alt_fuel_corridors
+    kind: table
+    description: "Alternative Fuel Corridors."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_amtrak_stations
+    kind: table
+    description: "Amtrak Stations."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_bridges
+    kind: table
+    description: "National Bridge Inventory."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_fatal_crashes
+    kind: table
+    description: "Fatal crashes of the Fatality Analysis Reporting System (FARS)."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_grade_crossings
+    kind: table
+    description: "Railroad Grade Crossings."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_rail_lines
+    kind: table
+    description: "North American Rail Network Lines."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_transit_stops
+    kind: table
+    description: "National Transit Map Stops."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_truck_parking
+    kind: table
+    description: "Truck Stop Parking."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+  - name: bts_tunnels
+    kind: table
+    description: "National Tunnel Inventory."
+    parameters:
+      - name: bbox
+        type: varchar
+      - name: where
+        type: varchar
+        optional: true
+      - name: max_allowable_offset
+        type: double
+        optional: true
+      - name: page_size
+        type: bigint
+        optional: true
+
+examples:
+  - title: "Aviation Facilities"
+    description: The first 10 rows in a bounding box.
+    function: bts_airports
+    statements:
+      - |
+        SELECT *
+        FROM bts_airports('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "Alternative Fuel Corridors"
+    description: The first 10 rows in a bounding box.
+    function: bts_alt_fuel_corridors
+    statements:
+      - |
+        SELECT *
+        FROM bts_alt_fuel_corridors('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "Amtrak Stations"
+    description: The first 10 rows in a bounding box.
+    function: bts_amtrak_stations
+    statements:
+      - |
+        SELECT *
+        FROM bts_amtrak_stations('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "National Bridge Inventory"
+    description: The first 10 rows in a bounding box.
+    function: bts_bridges
+    statements:
+      - |
+        SELECT *
+        FROM bts_bridges('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "Fatal crashes of the Fatality Analysis Reporting System (FAR"
+    description: The first 10 rows in a bounding box.
+    function: bts_fatal_crashes
+    statements:
+      - |
+        SELECT *
+        FROM bts_fatal_crashes('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "Railroad Grade Crossings"
+    description: The first 10 rows in a bounding box.
+    function: bts_grade_crossings
+    statements:
+      - |
+        SELECT *
+        FROM bts_grade_crossings('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "North American Rail Network Lines"
+    description: The first 10 rows in a bounding box.
+    function: bts_rail_lines
+    statements:
+      - |
+        SELECT *
+        FROM bts_rail_lines('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "National Transit Map Stops"
+    description: The first 10 rows in a bounding box.
+    function: bts_transit_stops
+    statements:
+      - |
+        SELECT *
+        FROM bts_transit_stops('-95.45,29.7125,-95.35,29.7875')
+        LIMIT 10
+  - title: "Truck Stop Parking"
+    description: The first 10 rows in a bounding box.
+    function: bts_truck_parking
+    statements:
+      - |
+        SELECT *
+        FROM bts_truck_parking('-95.6,29.6,-95.2,29.9')
+        LIMIT 10
+  - title: "National Tunnel Inventory"
+    description: The first 10 rows in a bounding box.
+    function: bts_tunnels
+    statements:
+      - |
+        SELECT *
+        FROM bts_tunnels('-123.0,37.0,-121.0,38.5')
+        LIMIT 10

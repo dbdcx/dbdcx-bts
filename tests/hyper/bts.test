@@ -1,0 +1,54 @@
+# Hyper knows the columns of every function. No row is asked for, so no request is sent
+query N
+SELECT count(*) FROM (SELECT * FROM bts_airports('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_alt_fuel_corridors('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_amtrak_stations('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_bridges('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_fatal_crashes('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_grade_crossings('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_rail_lines('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_transit_stops('-95.45,29.7125,-95.35,29.7875') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_truck_parking('-95.6,29.6,-95.2,29.9') LIMIT 0)
+----
+0
+
+query N
+SELECT count(*) FROM (SELECT * FROM bts_tunnels('-123.0,37.0,-121.0,38.5') LIMIT 0)
+----
+0
+
+# No bbox
+statement error 42P13 user
+SELECT * FROM bts_airports('1,2,3')

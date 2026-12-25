@@ -1,0 +1,57 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 374,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-95.302025, 29.735485]
+   },
+   "properties": {
+    "OBJECTID": 374,
+    "StaType": "Station Building (with waiting room)",
+    "StnType": "BUS",
+    "ZipCode": "77011",
+    "State": "TX",
+    "City": "Houston",
+    "Address2": " ",
+    "Address1": "7000 Harrisburg Blvd",
+    "Name": "Greyhound Terminal",
+    "Code": "HOG",
+    "StationName": "Houston, TX",
+    "StationFacilityName": "Greyhound Terminal",
+    "StationAliases": " ",
+    "DateModif": "2026-07-01T04:01:19",
+    "lon": -95.302025,
+    "lat": 29.735485
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 379,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-95.367526, 29.767245]
+   },
+   "properties": {
+    "OBJECTID": 379,
+    "StaType": "Station Building (with waiting room)",
+    "StnType": "TRAIN",
+    "ZipCode": "77002",
+    "State": "TX",
+    "City": "Houston",
+    "Address2": " ",
+    "Address1": "902 Washington Avenue",
+    "Name": "Amtrak Station",
+    "Code": "HOS",
+    "StationName": "Houston, TX",
+    "StationFacilityName": "Amtrak Station",
+    "StationAliases": " ",
+    "DateModif": "2018-12-22T07:03:26",
+    "lon": -95.367526,
+    "lat": 29.767245
+   }
+  }
+ ]
+}

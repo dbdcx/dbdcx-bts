@@ -1,0 +1,99 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 623,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-95.295889, 29.940027],
+     [-95.200458, 29.926638],
+     [-95.202739, 29.890008],
+     [-95.146099, 29.758963],
+     [-95.160358, 29.640215],
+     [-95.21462, 29.600977],
+     [-95.456326, 29.59665],
+     [-95.557709, 29.661316]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 623,
+    "LENGTH": 53.41,
+    "AFC_NUMBER": "8",
+    "ROADTYPE": "S",
+    "NUMBER": "8",
+    "PRIMARY_NA": "S8",
+    "ALT_NAME_1": " ",
+    "ALT_NAME_2": "HGAC",
+    "LOCAL_NAME": "E SAM HOUSTON PKWY",
+    "STATE": "TX",
+    "ALTFUEL_RO": 1,
+    "EV_ROUND": 1,
+    "EV": 1,
+    "ELECTRICVE": "Signage Ready",
+    "CNG_ROUND": 1,
+    "CNG": 1,
+    "COMNATURAL": "Signage Ready",
+    "LNG_ROUND": 1,
+    "LNG": 2,
+    "LIQNATURAL": "Signage Pending",
+    "LPG_ROUND": 1,
+    "LPG": 1,
+    "PROPANE": "Signage Ready",
+    "HY_ROUND": 1,
+    "HY": 2,
+    "HYDROGEN": "Signage Pending",
+    "Len_miles": 53.411513041,
+    "NOT_NHS": 0,
+    "Shape__Length": 0.8386063126465203
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 624,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-95.557709, 29.661316],
+     [-95.489096, 29.725214],
+     [-95.370363, 29.734554],
+     [-95.340493, 29.771033],
+     [-95.332901, 29.86474],
+     [-95.295889, 29.940027]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 624,
+    "LENGTH": 28.71,
+    "AFC_NUMBER": "69",
+    "ROADTYPE": "I",
+    "NUMBER": "69",
+    "PRIMARY_NA": "I69",
+    "ALT_NAME_1": "U59",
+    "ALT_NAME_2": " ",
+    "LOCAL_NAME": " ",
+    "STATE": "TX",
+    "ALTFUEL_RO": 1,
+    "EV_ROUND": 1,
+    "EV": 1,
+    "ELECTRICVE": "Signage Ready",
+    "CNG_ROUND": 1,
+    "CNG": 1,
+    "COMNATURAL": "Signage Ready",
+    "LNG_ROUND": 1,
+    "LNG": 2,
+    "LIQNATURAL": "Signage Pending",
+    "LPG_ROUND": 1,
+    "LPG": 1,
+    "PROPANE": "Signage Ready",
+    "HY_ROUND": 1,
+    "HY": 2,
+    "HYDROGEN": "Signage Pending",
+    "Len_miles": 28.7074020273,
+    "NOT_NHS": 0,
+    "Shape__Length": 0.4428128973735094
+   }
+  }
+ ]
+}

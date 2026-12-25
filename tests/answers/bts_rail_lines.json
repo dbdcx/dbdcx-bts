@@ -1,0 +1,99 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 104217,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-95.288226, 29.776435],
+     [-95.2901, 29.772644]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 104217,
+    "FRAARCID": 423463,
+    "FRFRANODE": 370188,
+    "TOFRANODE": 370143,
+    "STFIPS": "48",
+    "CNTYFIPS": "201",
+    "STCNTYFIPS": "48201",
+    "STATEAB": "TX",
+    "COUNTRY": "US",
+    "FRADISTRCT": 5,
+    "RROWNER1": "PTRA",
+    "RROWNER2": null,
+    "RROWNER3": null,
+    "TRKRGHTS1": "BNSF",
+    "TRKRGHTS2": "UP",
+    "TRKRGHTS3": null,
+    "TRKRGHTS4": null,
+    "TRKRGHTS5": null,
+    "TRKRGHTS6": null,
+    "TRKRGHTS7": null,
+    "TRKRGHTS8": null,
+    "TRKRGHTS9": null,
+    "DIVISION": null,
+    "SUBDIV": "NORTH DISTRICT",
+    "BRANCH": null,
+    "YARDNAME": "NORTH",
+    "PASSNGR": null,
+    "STRACNET": null,
+    "TRACKS": 1,
+    "NET": "M",
+    "MILES": 0.2874767530817142,
+    "KM": 0.4626499130113643,
+    "TIMEZONE": "C",
+    "Shape__Length": 0.004284986386197639
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 104218,
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [-95.291656, 29.769815],
+     [-95.292226, 29.76876]
+    ]
+   },
+   "properties": {
+    "OBJECTID": 104218,
+    "FRAARCID": 423464,
+    "FRFRANODE": 370098,
+    "TOFRANODE": 370065,
+    "STFIPS": "48",
+    "CNTYFIPS": "201",
+    "STCNTYFIPS": "48201",
+    "STATEAB": "TX",
+    "COUNTRY": "US",
+    "FRADISTRCT": 5,
+    "RROWNER1": "PTRA",
+    "RROWNER2": null,
+    "RROWNER3": null,
+    "TRKRGHTS1": null,
+    "TRKRGHTS2": null,
+    "TRKRGHTS3": null,
+    "TRKRGHTS4": null,
+    "TRKRGHTS5": null,
+    "TRKRGHTS6": null,
+    "TRKRGHTS7": null,
+    "TRKRGHTS8": null,
+    "TRKRGHTS9": null,
+    "DIVISION": null,
+    "SUBDIV": "NORTH DISTRICT",
+    "BRANCH": null,
+    "YARDNAME": "NORTH",
+    "PASSNGR": null,
+    "STRACNET": null,
+    "TRACKS": 0,
+    "NET": "Y",
+    "MILES": 0.08074354950830578,
+    "KM": 0.12994440682870853,
+    "TIMEZONE": "C",
+    "Shape__Length": 0.0012062595641198137
+   }
+  }
+ ]
+}

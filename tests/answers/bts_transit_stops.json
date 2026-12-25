@@ -1,0 +1,65 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 27902,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-95.402404, 29.753065]
+   },
+   "properties": {
+    "OBJECTID": 27902,
+    "ntd_id": "60008",
+    "feed_id": "60008_1",
+    "stop_id": "10397",
+    "stop_name": "W Gray St @ Dunlavy St",
+    "stop_desc": "W GRAY ST & DUNLAVY ST",
+    "stop_lat": 29.753065,
+    "stop_lon": -95.402404,
+    "zone_id": "",
+    "stop_url": "",
+    "stop_code": "10397",
+    "location_type": "",
+    "parent_station": "",
+    "stop_timezone": "",
+    "wheelchair_boarding": "0",
+    "level_id": "",
+    "platform_code": "",
+    "stop_type": "3",
+    "stop_type_text": "\"Bus\"",
+    "download_date": "2026-09-23"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 27903,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [-95.380364, 29.743518]
+   },
+   "properties": {
+    "OBJECTID": 27903,
+    "ntd_id": "60008",
+    "feed_id": "60008_1",
+    "stop_id": "10452",
+    "stop_name": "Elgin St @ Smith St",
+    "stop_desc": "ELGIN ST & SMITH ST",
+    "stop_lat": 29.743518,
+    "stop_lon": -95.380364,
+    "zone_id": "",
+    "stop_url": "",
+    "stop_code": "10452",
+    "location_type": "",
+    "parent_station": "",
+    "stop_timezone": "",
+    "wheelchair_boarding": "0",
+    "level_id": "",
+    "platform_code": "",
+    "stop_type": "3",
+    "stop_type_text": "\"Bus\"",
+    "download_date": "2026-09-23"
+   }
+  }
+ ]
+}
