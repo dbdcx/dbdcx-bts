@@ -13,7 +13,7 @@ crossings, stations, transit stops, truck parking and fatal crashes in the Unite
 Transportation Atlas Database of the Bureau of Transportation Statistics. [More](docs/bts.md).
 
 ```sql
-SELECT * FROM bts_airports('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_airports(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 ```sh

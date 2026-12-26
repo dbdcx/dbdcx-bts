@@ -24,7 +24,7 @@ Geometries are WKT. SQL casts them: `geometry::geography`.
 
 A value that does not have the type of its column is NULL.
 
-Times are as the source has them, many in milliseconds since 1970.
+Dates that the source has as text, in different formats, stay text.
 
 ## Access
 
@@ -37,12 +37,12 @@ The host has to grant the functions the origin `https://services.arcgis.com`. In
 `bts_airports(bbox, where => …, max_allowable_offset => …, page_size => …)`: Aviation Facilities.
 
 ```sql
-SELECT * FROM bts_airports('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_airports(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -147,12 +147,12 @@ SELECT * FROM bts_airports('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_alt_fuel_corridors(bbox, where => …, max_allowable_offset => …, page_size => …)`: Alternative Fuel Corridors.
 
 ```sql
-SELECT * FROM bts_alt_fuel_corridors('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_alt_fuel_corridors(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -195,12 +195,12 @@ SELECT * FROM bts_alt_fuel_corridors('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_amtrak_stations(bbox, where => …, max_allowable_offset => …, page_size => …)`: Amtrak Stations.
 
 ```sql
-SELECT * FROM bts_amtrak_stations('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_amtrak_stations(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -230,12 +230,12 @@ SELECT * FROM bts_amtrak_stations('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_bridges(bbox, where => …, max_allowable_offset => …, page_size => …)`: National Bridge Inventory.
 
 ```sql
-SELECT * FROM bts_bridges('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_bridges(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -377,12 +377,12 @@ SELECT * FROM bts_bridges('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_fatal_crashes(bbox, where => …, max_allowable_offset => …, page_size => …)`: Fatal crashes of the Fatality Analysis Reporting System (FARS).
 
 ```sql
-SELECT * FROM bts_fatal_crashes('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_fatal_crashes(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -477,12 +477,12 @@ SELECT * FROM bts_fatal_crashes('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_grade_crossings(bbox, where => …, max_allowable_offset => …, page_size => …)`: Railroad Grade Crossings.
 
 ```sql
-SELECT * FROM bts_grade_crossings('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_grade_crossings(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -545,12 +545,12 @@ SELECT * FROM bts_grade_crossings('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_rail_lines(bbox, where => …, max_allowable_offset => …, page_size => …)`: North American Rail Network Lines.
 
 ```sql
-SELECT * FROM bts_rail_lines('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_rail_lines(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -598,12 +598,12 @@ SELECT * FROM bts_rail_lines('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_transit_stops(bbox, where => …, max_allowable_offset => …, page_size => …)`: National Transit Map Stops.
 
 ```sql
-SELECT * FROM bts_transit_stops('-95.45,29.7125,-95.35,29.7875') LIMIT 10
+SELECT * FROM bts_transit_stops(ARRAY[-95.45, 29.7125, -95.35, 29.7875]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -637,12 +637,12 @@ SELECT * FROM bts_transit_stops('-95.45,29.7125,-95.35,29.7875') LIMIT 10
 `bts_truck_parking(bbox, where => …, max_allowable_offset => …, page_size => …)`: Truck Stop Parking.
 
 ```sql
-SELECT * FROM bts_truck_parking('-95.6,29.6,-95.2,29.9') LIMIT 10
+SELECT * FROM bts_truck_parking(ARRAY[-95.6, 29.6, -95.2, 29.9]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -667,12 +667,12 @@ SELECT * FROM bts_truck_parking('-95.6,29.6,-95.2,29.9') LIMIT 10
 `bts_tunnels(bbox, where => …, max_allowable_offset => …, page_size => …)`: National Tunnel Inventory.
 
 ```sql
-SELECT * FROM bts_tunnels('-123.0,37.0,-121.0,38.5') LIMIT 10
+SELECT * FROM bts_tunnels(ARRAY[-123.0, 37.0, -121.0, 38.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar | required | west,south,east,north in EPSG:4326 |
+| `bbox` | double[] | required | `ARRAY[west, south, east, north]` in EPSG:4326 |
 | `where` | varchar |  | ArcGIS WHERE clause on the layer's fields (not sent when NULL) |
 | `max_allowable_offset` | double | 0.0001 | simplify geometry by this many degrees (0.0001 is about 10 m); 0 for full detail; at least 0 |
 | `page_size` | bigint | 1000 | features per request (the service's maxRecordCount is 2000); at least 1 |
@@ -721,8 +721,8 @@ SELECT * FROM bts_tunnels('-123.0,37.0,-121.0,38.5') LIMIT 10
 | `roadway_width_curb_to_curb_g3` | double | Most restrictive minimum distance between curbs or rails on the mainline tunnel roadway, in feet (item G.3). |
 | `left_sidewalk_width_g4` | double | Minimum width of the left sidewalk from tunnel liner face to curb face, in feet; 0 if none (item G.4). |
 | `right_sidewalk_width_g5` | double | Minimum width of the right sidewalk from tunnel liner face to curb face, in feet; 0 if none (item G.5). |
-| `routine_inspection_target_date_` | bigint | routine_inspection_target_date_d1 |
-| `actual_routine_inspection_date_` | bigint | actual_routine_inspection_date_d2 |
+| `routine_inspection_target_date_` | timestamp with time zone | routine_inspection_target_date_d1 |
+| `actual_routine_inspection_date_` | timestamp with time zone | actual_routine_inspection_date_d2 |
 | `routine_inspection_interval_d3` | bigint | Number of months between designated routine inspections (item D.3). |
 | `in_depth_inspection_d4` | bigint | Whether an in-depth inspection is scheduled (item D.4): 0 = not scheduled, 1 = scheduled. |
 | `damage_inspection_d5` | bigint | Whether a damage inspection was performed since the previous routine inspection (item D.5): 0 = no, 1 = yes. |

@@ -15,7 +15,7 @@ functions:
     description: "Aviation Facilities."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -31,7 +31,7 @@ functions:
     description: "Alternative Fuel Corridors."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -47,7 +47,7 @@ functions:
     description: "Amtrak Stations."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -63,7 +63,7 @@ functions:
     description: "National Bridge Inventory."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -79,7 +79,7 @@ functions:
     description: "Fatal crashes of the Fatality Analysis Reporting System (FARS)."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -95,7 +95,7 @@ functions:
     description: "Railroad Grade Crossings."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -111,7 +111,7 @@ functions:
     description: "North American Rail Network Lines."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -127,7 +127,7 @@ functions:
     description: "National Transit Map Stops."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -143,7 +143,7 @@ functions:
     description: "Truck Stop Parking."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -159,7 +159,7 @@ functions:
     description: "National Tunnel Inventory."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
       - name: where
         type: varchar
         optional: true
@@ -177,7 +177,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_airports('-95.6,29.6,-95.2,29.9')
+        FROM bts_airports(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "Alternative Fuel Corridors"
     description: The first 10 rows in a bounding box.
@@ -185,7 +185,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_alt_fuel_corridors('-95.6,29.6,-95.2,29.9')
+        FROM bts_alt_fuel_corridors(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "Amtrak Stations"
     description: The first 10 rows in a bounding box.
@@ -193,7 +193,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_amtrak_stations('-95.6,29.6,-95.2,29.9')
+        FROM bts_amtrak_stations(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "National Bridge Inventory"
     description: The first 10 rows in a bounding box.
@@ -201,7 +201,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_bridges('-95.6,29.6,-95.2,29.9')
+        FROM bts_bridges(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "Fatal crashes of the Fatality Analysis Reporting System (FAR"
     description: The first 10 rows in a bounding box.
@@ -209,7 +209,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_fatal_crashes('-95.6,29.6,-95.2,29.9')
+        FROM bts_fatal_crashes(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "Railroad Grade Crossings"
     description: The first 10 rows in a bounding box.
@@ -217,7 +217,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_grade_crossings('-95.6,29.6,-95.2,29.9')
+        FROM bts_grade_crossings(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "North American Rail Network Lines"
     description: The first 10 rows in a bounding box.
@@ -225,7 +225,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_rail_lines('-95.6,29.6,-95.2,29.9')
+        FROM bts_rail_lines(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "National Transit Map Stops"
     description: The first 10 rows in a bounding box.
@@ -233,7 +233,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_transit_stops('-95.45,29.7125,-95.35,29.7875')
+        FROM bts_transit_stops(ARRAY[-95.45, 29.7125, -95.35, 29.7875])
         LIMIT 10
   - title: "Truck Stop Parking"
     description: The first 10 rows in a bounding box.
@@ -241,7 +241,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_truck_parking('-95.6,29.6,-95.2,29.9')
+        FROM bts_truck_parking(ARRAY[-95.6, 29.6, -95.2, 29.9])
         LIMIT 10
   - title: "National Tunnel Inventory"
     description: The first 10 rows in a bounding box.
@@ -249,5 +249,5 @@ examples:
     statements:
       - |
         SELECT *
-        FROM bts_tunnels('-123.0,37.0,-121.0,38.5')
+        FROM bts_tunnels(ARRAY[-123.0, 37.0, -121.0, 38.5])
         LIMIT 10

@@ -2,11 +2,11 @@
 //! the first two features of a query, with shortened geometries.
 
 use std::cell::RefCell;
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 
 use dbdcx::arrow_array::cast::AsArray;
-use dbdcx::arrow_array::types::Int64Type;
-use dbdcx::arrow_array::{Array, RecordBatch};
+use dbdcx::arrow_array::types::{Float64Type, Int64Type};
+use dbdcx::arrow_array::{Array, ListArray, RecordBatch};
 use dbdcx::arrow_schema::DataType;
 use dbdcx_driver::{Argument, Call, Extension, Host, HttpRequest, HttpResponse, Kind, Output, Result};
 
@@ -50,8 +50,11 @@ fn file(name: &str) -> Vec<u8> {
     std::fs::read(format!("tests/answers/{name}")).unwrap()
 }
 
-fn text(text: &str) -> Argument {
-    Argument::Text(text.into())
+fn bbox(numbers: &[f64]) -> Argument {
+    let numbers = numbers.iter().copied().map(Some);
+    Argument::Constant(Arc::new(ListArray::from_iter_primitive::<Float64Type, _, _>([Some(
+        numbers,
+    )])))
 }
 
 fn run(function: &str, arguments: impl Into<Vec<Argument>>, host: &dyn Host) -> Result<Output> {
@@ -108,7 +111,7 @@ fn reads(function: &str, arguments: impl Into<Vec<Argument>>, url: &str, answer:
 fn reads_bts_airports() {
     reads(
         "bts_airports",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Aviation_Facilities/FeatureServer/0/query",
         "bts_airports.json",
         &[
@@ -123,7 +126,7 @@ fn reads_bts_airports() {
 fn reads_bts_alt_fuel_corridors() {
     reads(
         "bts_alt_fuel_corridors",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Alternative_Fuel_Corridors/FeatureServer/0/query",
         "bts_alt_fuel_corridors.json",
         &[
@@ -138,7 +141,7 @@ fn reads_bts_alt_fuel_corridors() {
 fn reads_bts_amtrak_stations() {
     reads(
         "bts_amtrak_stations",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Amtrak_Stations/FeatureServer/0/query",
         "bts_amtrak_stations.json",
         &[
@@ -153,7 +156,7 @@ fn reads_bts_amtrak_stations() {
 fn reads_bts_bridges() {
     reads(
         "bts_bridges",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query",
         "bts_bridges.json",
         &[
@@ -168,7 +171,7 @@ fn reads_bts_bridges() {
 fn reads_bts_fatal_crashes() {
     reads(
         "bts_fatal_crashes",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Fatality_Analysis_Reporting_System_FinalRelease_Accidents/FeatureServer/0/query",
         "bts_fatal_crashes.json",
         &[
@@ -183,7 +186,7 @@ fn reads_bts_fatal_crashes() {
 fn reads_bts_grade_crossings() {
     reads(
         "bts_grade_crossings",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Railroad_Grade_Crossings/FeatureServer/0/query",
         "bts_grade_crossings.json",
         &[
@@ -198,7 +201,7 @@ fn reads_bts_grade_crossings() {
 fn reads_bts_rail_lines() {
     reads(
         "bts_rail_lines",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0/query",
         "bts_rail_lines.json",
         &[
@@ -213,7 +216,7 @@ fn reads_bts_rail_lines() {
 fn reads_bts_transit_stops() {
     reads(
         "bts_transit_stops",
-        [text("-95.45,29.7125,-95.35,29.7875")],
+        [bbox(&[-95.45, 29.7125, -95.35, 29.7875])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0/query",
         "bts_transit_stops.json",
         &[
@@ -228,7 +231,7 @@ fn reads_bts_transit_stops() {
 fn reads_bts_truck_parking() {
     reads(
         "bts_truck_parking",
-        [text("-95.6,29.6,-95.2,29.9")],
+        [bbox(&[-95.6, 29.6, -95.2, 29.9])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Truck_Stop_Parking/FeatureServer/0/query",
         "bts_truck_parking.json",
         &[
@@ -246,7 +249,7 @@ fn reads_bts_truck_parking() {
 fn reads_bts_tunnels() {
     reads(
         "bts_tunnels",
-        [text("-123.0,37.0,-121.0,38.5")],
+        [bbox(&[-123.0, 37.0, -121.0, 38.5])],
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Tunnel_Inventory/FeatureServer/0/query",
         "bts_tunnels.json",
         &[
@@ -269,7 +272,14 @@ fn offset(url: &str) -> u64 {
 
 #[test]
 fn reads_pages_until_one_is_not_full() {
-    let arguments = |size| [text("0,0,1,1"), Argument::Null, Argument::Null, Argument::Integer(size)];
+    let arguments = |size| {
+        [
+            bbox(&[0.0, 0.0, 1.0, 1.0]),
+            Argument::Null,
+            Argument::Null,
+            Argument::Integer(size),
+        ]
+    };
     let source = Source::new(|request, _| match offset(&request.url) {
         // Behind the end, the server fails
         offset if offset > 250 => respond(400, "behind the end"),
@@ -306,11 +316,19 @@ fn reads_pages_until_one_is_not_full() {
 #[test]
 fn checks_arguments_without_requests() {
     let source = Source::new(|_, _| panic!("a request"));
-    let bbox = error("bts_airports", [text("1,2,3")], &source);
-    assert!(bbox.contains("bbox must be 'west,south,east,north'"), "{bbox}");
+    let message = error("bts_airports", [bbox(&[1.0, 2.0, 3.0])], &source);
+    assert!(
+        message.contains("bbox must be ARRAY[west, south, east, north]"),
+        "{message}"
+    );
     let size = error(
         "bts_airports",
-        [text("0,0,1,1"), Argument::Null, Argument::Null, Argument::Integer(0)],
+        [
+            bbox(&[0.0, 0.0, 1.0, 1.0]),
+            Argument::Null,
+            Argument::Null,
+            Argument::Integer(0),
+        ],
         &source,
     );
     assert!(size.contains("page_size must be at least 1"), "{size}");
@@ -319,7 +337,7 @@ fn checks_arguments_without_requests() {
 #[test]
 fn errors_with_the_status_200_fail() {
     let source = Source::new(|_, _| respond(200, r#"{"error": {"code": 400, "message": "Cannot perform query"}}"#));
-    let message = error("bts_airports", [text("0,0,1,1")], &source);
+    let message = error("bts_airports", [bbox(&[0.0, 0.0, 1.0, 1.0])], &source);
     assert!(message.contains("Cannot perform query"), "{message}");
 }
 
@@ -329,12 +347,12 @@ fn retries_when_the_server_fails() {
         0 | 1 => respond(503, "busy"),
         _ => respond(200, file("bts_airports.json")),
     });
-    run("bts_airports", [text("-95.6,29.6,-95.2,29.9")], &source).unwrap();
+    run("bts_airports", [bbox(&[-95.6, 29.6, -95.2, 29.9])], &source).unwrap();
     let source = Source::new(|_, _| respond(503, "busy"));
-    let message = error("bts_airports", [text("-95.6,29.6,-95.2,29.9")], &source);
+    let message = error("bts_airports", [bbox(&[-95.6, 29.6, -95.2, 29.9])], &source);
     assert!(message.contains("HTTP 503") && message.contains("busy"), "{message}");
     assert_eq!(source.requests.borrow().len(), 3);
     let source = Source::new(|_, _| respond(404, "gone"));
-    assert!(error("bts_airports", [text("-95.6,29.6,-95.2,29.9")], &source).contains("HTTP 404"));
+    assert!(error("bts_airports", [bbox(&[-95.6, 29.6, -95.2, 29.9])], &source).contains("HTTP 404"));
     assert_eq!(source.requests.borrow().len(), 1);
 }
